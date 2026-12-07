@@ -35,10 +35,6 @@ assert.strictEqual(atLeast("0.3.10", "0.3.9"), true)
 assert.strictEqual(atLeast("1.0", "0.3.1"), true)
 assert.strictEqual(atLeast("", minCliVersion), false)
 assert.strictEqual(atLeast(parseStatus("{}").version, minCliVersion), false)
-assert.strictEqual(controlsUsable("0.4.0"), true)
-assert.strictEqual(controlsUsable("0.4.1"), false)
-assert.strictEqual(controlsUsable("0.5.0"), false)
-assert.strictEqual(controlsUsable("0.3.0"), false)
 
 // HSV is what the picker edits, hex is what the CLI takes.
 assert.strictEqual(hsvToHex(0, 100, 100), "#ff0000")

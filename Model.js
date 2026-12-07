@@ -5,15 +5,6 @@
 // `fan boost <n>`. Below this the privileged controls stay disabled.
 var minCliVersion = "0.3.1"
 
-// From this g15 on, power and fan writes are refused outright: writing them
-// through alienware_wmi wedged the EC (g15-cli protocol.md, 2026-12-04).
-var writesRemovedIn = "0.4.1"
-
-// The two privileged controls work only on a CLI in [minCliVersion, writesRemovedIn).
-function controlsUsable(version) {
-  return atLeast(version, minCliVersion) && !atLeast(version, writesRemovedIn)
-}
-
 // `g15 status` is one line of JSON from a local CLI, not a network peer — but
 // it is still a producer this widget does not control (wrong g15 on PATH, a
 // half-written pipe), and every value below lands in a bar that has to keep

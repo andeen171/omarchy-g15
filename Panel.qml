@@ -125,9 +125,7 @@ Panel {
   // it sees PKEXEC_UID, and that check landed in 0.3.1. An older g15 on PATH
   // means the polkit grant is wider than this widget documents, so don't use
   // it — the controls disable themselves and the panel says why.
-  // From g15 0.4.1 the CLI refuses these writes itself (they wedged the EC),
-  // so the controls stay off rather than prompt for a password to fail.
-  readonly property bool rootUsable: Model.controlsUsable(status.version)
+  readonly property bool rootUsable: Model.atLeast(status.version, Model.minCliVersion)
 
   function setPower(mode) {
     if (!rootUsable) return
@@ -399,11 +397,8 @@ Panel {
           Text {
             visible: !root.rootUsable
             width: parent.width
-            text: Model.atLeast(root.status.version, Model.writesRemovedIn)
-                ? "Power mode and fan boost are read-only since g15 " + Model.writesRemovedIn
-                  + ": writing them wedged the EC. The fans run on the EC's automatic control."
-                : "g15 " + Model.minCliVersion + " or newer needed for these two controls "
-                  + "(found " + root.status.version + ") — upgrade with `yay -S g15-cli`"
+            text: "g15 " + Model.minCliVersion + " or newer needed for these two controls "
+                + "(found " + root.status.version + ") — upgrade with `yay -S g15-cli`"
             color: root.foreground
             opacity: 0.5
             font.family: root.fontFamily
